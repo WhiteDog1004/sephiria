@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useGetArtifacts } from "@/src/entities/builds/model/useGetArtifacts";
+import { getCurrentGameVersionFamilyLabel } from "@/src/entities/builds/model/gameVersion";
 import { useGetBuilds } from "@/src/entities/builds/model/useGetBuilds";
 import { useGetMiracles } from "@/src/entities/builds/model/useGetMiracles";
 import { useGetWeapons } from "@/src/entities/builds/model/useGetWeapons";
@@ -315,9 +316,11 @@ export const BuildsClientPage = () => {
 									<TooltipContent sideOffset={16}>
 										<Row className="gap-1 bg-accent border-2 dark:text-white text-black p-2 justify-center items-center text-center">
 											<Typography variant="caption" className="text-blue-500">
-												{process.env.NEXT_PUBLIC_GAME_VERSION ?? "0.0.0"}
+												{getCurrentGameVersionFamilyLabel()}
 											</Typography>
-											<Typography variant="caption">버전만 검색</Typography>
+											<Typography variant="caption">
+												버전 빌드만 검색
+											</Typography>
 										</Row>
 									</TooltipContent>
 								</Tooltip>

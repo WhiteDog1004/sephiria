@@ -19,3 +19,8 @@ export const getCurrentGameVersionFamilyPattern = () => {
 	const match = getCurrentGameVersion().match(GAME_VERSION_PATTERN);
 	return match ? `${match[1]}.${match[2]}.%` : `${getCurrentGameVersion()}%`;
 };
+
+export const getCurrentGameVersionFamilyLabel = () => {
+	const match = getCurrentGameVersion().match(GAME_VERSION_PATTERN);
+	return match ? `${match[1]}.${match[2]}.*` : getCurrentGameVersion();
+};
