@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Circle, Code2, X } from "lucide-react";
 import { Column, Row, Typography } from "@/src/shared";
+import { isCurrentGameVersionFamily } from "../model/gameVersion";
 
 export const VersionBox = ({
 	version,
@@ -9,9 +10,7 @@ export const VersionBox = ({
 	version: string;
 	hasPresetCode?: boolean;
 }) => {
-	const currentVersion =
-		process.env.NEXT_PUBLIC_GAME_VERSION?.trim() || "0.0.0";
-	const isSameVersion = currentVersion === version;
+	const isCurrentVersionFamily = isCurrentGameVersionFamily(version);
 
 	return (
 		<Column className="items-end w-max gap-0.5">
@@ -40,7 +39,7 @@ export const VersionBox = ({
 				variant="caption"
 				className={clsx(
 					"w-max whitespace-nowrap",
-					isSameVersion
+					isCurrentVersionFamily
 						? "text-yellow-600/70 dark:text-yellow-500/70"
 						: "text-gray-400 dark:text-gray-600",
 				)}

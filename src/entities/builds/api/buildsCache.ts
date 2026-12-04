@@ -3,6 +3,7 @@ import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { unstable_cache } from "next/cache";
 import { createServerSupabaseAdminClient } from "@/lib/supabase/server";
+import { getCurrentGameVersion, getCurrentGameVersionFamilyPattern } from "../model/gameVersion";
 import { getRelatedWeaponValues } from "@/src/entities/weapon/model/weaponCatalog";
 import type {
 	BuildRow,
@@ -23,7 +24,6 @@ type NormalizedBuildsParams = {
 	page: number;
 	limit: number;
 	isLatestVersion: boolean;
-	currentGameVersion: string;
 	like: "asc" | "desc";
 	isWriter: boolean;
 	recentDays: 7 | 30 | null;
@@ -48,6 +48,7 @@ const handleError = (error: PostgrestError | null) => {
 const applyBuildsFilters = <T>(query: T, params: NormalizedBuildsParams): T => {
 	let filteredQuery = query as T & {
 		ilike: (column: string, pattern: string) => typeof filteredQuery;
+		like: (column: string, pattern: string) => typeof filteredQuery;
 		eq: (column: string, value: string) => typeof filteredQuery;
 		gte: (column: string, value: string) => typeof filteredQuery;
 		in: (column: string, values: string[]) => typeof filteredQuery;
@@ -61,7 +62,10 @@ const applyBuildsFilters = <T>(query: T, params: NormalizedBuildsParams): T => {
 	};
 
 	if (params.isLatestVersion) {
-		filteredQuery = filteredQuery.eq("version", params.currentGameVersion);
+		filteredQuery = filteredQuery.like(
+			"version",
+			getCurrentGameVersionFamilyPattern(),
+		);
 	}
 
 	if (params.recentDays) {
@@ -120,8 +124,6 @@ export const normalizeBuildsParams = (
 		page,
 		limit,
 		isLatestVersion: Boolean(params.isLatestVersion),
-		currentGameVersion:
-			process.env.NEXT_PUBLIC_GAME_VERSION?.trim() || "0.0.0",
 		like: params.like === "asc" ? "asc" : "desc",
 		isWriter: Boolean(params.isWriter),
 		recentDays:
