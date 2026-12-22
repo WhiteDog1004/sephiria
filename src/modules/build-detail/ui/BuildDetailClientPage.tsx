@@ -100,15 +100,13 @@ export const BuildDetailClientPage = ({
 					<Button onClick={() => router.push(SITEMAP.BUILDS)}>목록으로</Button>
 					{canManageBuild && (
 						<Row className="gap-2">
-							{isOwner && (
-								<Button
-									onClick={() =>
-										router.push(`${SITEMAP.BUILDS}/modify/${data.postUuid}`)
-									}
-								>
-									수정하기
-								</Button>
-							)}
+							<Button
+								onClick={() =>
+									router.push(`${SITEMAP.BUILDS}/modify/${data.postUuid}`)
+								}
+							>
+								수정하기
+							</Button>
 							<Dialog open={openDialog} onOpenChange={setOpenDialog}>
 								<Button
 									onClick={() => setOpenDialog(true)}
