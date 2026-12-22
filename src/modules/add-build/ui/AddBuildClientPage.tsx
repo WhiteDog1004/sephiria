@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { useCreateBuild } from "@/src/entities/add-build";
 import type { PostBuildType } from "@/src/entities/add-build/model/createBuild.types";
 import type { BuildRow } from "@/src/entities/builds/model/builds.types";
+import { getCurrentGameVersion } from "@/src/entities/builds/model/gameVersion";
 import { useUpdateBuild } from "@/src/entities/modify-build";
 import {
 	AddPresetCode,
@@ -30,6 +31,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 	Form,
+	getDiscordNickname,
 	Row,
 	SITEMAP,
 	Typography,
@@ -107,13 +109,11 @@ export const AddBuildClientPage = ({ modify }: { modify?: BuildRow }) => {
 					combo: value.combo,
 					fruit_skewer: value.fruit_skewer,
 					content: value.lists,
-					version: process.env.NEXT_PUBLIC_GAME_VERSION,
+					version: getCurrentGameVersion(),
 					youtube_link: value.youtube_link,
 					writer: {
 						uuid: info?.user.id || "",
-						nickname:
-							info?.user.user_metadata.custom_claims.global_name ||
-							info?.user.user_metadata.full_name,
+						nickname: getDiscordNickname(info?.user.user_metadata),
 						profileImage: info?.user.user_metadata.avatar_url,
 					},
 					ability: value.talent,
@@ -139,13 +139,11 @@ export const AddBuildClientPage = ({ modify }: { modify?: BuildRow }) => {
 					combo: value.combo,
 					fruit_skewer: value.fruit_skewer,
 					content: value.lists,
-					version: process.env.NEXT_PUBLIC_GAME_VERSION,
+					version: getCurrentGameVersion(),
 					youtube_link: value.youtube_link,
 					writer: {
 						uuid: info?.user.id || "",
-						nickname:
-							info?.user.user_metadata.custom_claims.global_name ||
-							info?.user.user_metadata.full_name,
+						nickname: getDiscordNickname(info?.user.user_metadata),
 						profileImage: info?.user.user_metadata.avatar_url,
 					},
 					ability: value.talent,

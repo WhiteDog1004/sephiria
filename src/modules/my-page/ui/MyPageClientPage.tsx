@@ -1,6 +1,5 @@
 "use client";
 
-import type { User } from "@supabase/supabase-js";
 import { FileText, Heart, UserRound } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -18,6 +17,7 @@ import {
 	Box,
 	Button,
 	Column,
+	getDiscordNickname,
 	NotLogin,
 	Row,
 	Skeleton,
@@ -59,12 +59,6 @@ const getMyPagePage = (value: string | null) => {
 
 	return Number.isFinite(page) && page > 0 ? page : 1;
 };
-
-const getDisplayName = (user: User) =>
-	user.user_metadata.custom_claims?.global_name ||
-	user.user_metadata.full_name ||
-	user.user_metadata.name ||
-	"세피리아 유저";
 
 const getBadgeSrc = (badgeLevel: number) =>
 	`/level/36x36_level_${badgeLevel}.png`;
@@ -259,7 +253,7 @@ export const MyPageClientPage = () => {
 	if (!session) return <NotLogin />;
 
 	const user = session.user;
-	const displayName = getDisplayName(user);
+	const displayName = getDiscordNickname(user.user_metadata);
 	const activeMenu = MY_PAGE_MENUS.find((menu) => menu.value === selectedMenu);
 	const updateMyPageQuery = (
 		nextMenu: MyPageMenuValue,

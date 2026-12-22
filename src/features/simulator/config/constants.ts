@@ -8,6 +8,9 @@ export const TIER_DATA = [
 	{ value: "solid", label: "결속" },
 ];
 
+export const getTierLabel = (tier: string) =>
+	TIER_DATA.find((item) => item.value === tier)?.label ?? tier;
+
 export const TABS_LIST = [
 	{
 		value: "slabs",

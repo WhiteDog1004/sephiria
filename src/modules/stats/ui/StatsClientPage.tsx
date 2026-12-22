@@ -20,7 +20,9 @@ import {
 	CardContent,
 	CardHeader,
 	CardTitle,
+	type BuildSearchKey,
 	Column,
+	getBuildSearchHref,
 	Row,
 	Separator,
 	SITEMAP,
@@ -67,7 +69,7 @@ type Effects = {
 type StatTab = {
 	value: StatItemType;
 	label: string;
-	buildSearchKey?: "costume" | "weapon" | "miracle" | "combo" | "artifacts";
+	buildSearchKey?: BuildSearchKey;
 };
 
 const STAT_TABS: StatTab[] = [
@@ -106,18 +108,10 @@ const getEffectLines = (effects?: Effects | null) => [
 	...(effects?.penalty ?? []),
 ];
 
-const getBuildSearchHref = (tab: StatTab, value: string) => {
+const getStatBuildHref = (tab: StatTab, value: string) => {
 	if (!tab.buildSearchKey) return SITEMAP.BUILDS;
 
-	const params = new URLSearchParams({
-		page: "1",
-		like: "desc",
-		latest: "false",
-	});
-
-	params.append(tab.buildSearchKey, value);
-
-	return `${SITEMAP.BUILDS}?${params.toString()}`;
+	return getBuildSearchHref(tab.buildSearchKey, value);
 };
 
 const createItemMetaMap = (itemType: StatItemType) => {
@@ -368,7 +362,7 @@ const SummaryCard = ({
 						</Column>
 					</Row>
 					<Button asChild size="icon" variant="ghost" title="관련 빌드 보기">
-						<Link href={getBuildSearchHref(tab, item.item_value)}>
+						<Link href={getStatBuildHref(tab, item.item_value)}>
 							<ExternalLink />
 						</Link>
 					</Button>
@@ -439,7 +433,7 @@ const UsageChart = ({
 								className="group flex min-w-20 flex-1 flex-col items-center gap-2"
 							>
 								<Link
-									href={getBuildSearchHref(tab, item.item_value)}
+									href={getStatBuildHref(tab, item.item_value)}
 									className="flex h-[224px] w-full items-end justify-center border-b pt-6"
 									title={`${label}: ${item.build_count}`}
 								>
@@ -460,7 +454,7 @@ const UsageChart = ({
 									usageRate={item.usage_rate}
 								/>
 								<Link
-									href={getBuildSearchHref(tab, item.item_value)}
+									href={getStatBuildHref(tab, item.item_value)}
 									className="line-clamp-2 min-h-8 w-20 break-keep text-center text-xs leading-4 hover:underline"
 								>
 									{label}

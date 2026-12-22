@@ -1,8 +1,9 @@
-export type CreateBuildLikeTypes = {
-	postUuid: string;
-	userId: string;
+export type BuildLikeStatus = {
+	liked: boolean;
 };
 
-export type BuildLikeResponse = CreateBuildLikeTypes & {
+export type BuildLikeResponse = {
+	postUuid: string;
+	userId: string;
 	postLike: number;
 };

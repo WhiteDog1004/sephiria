@@ -6,10 +6,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useAdminStatus } from "@/src/entities/admin/model/useAdminStatus";
+import { getCurrentGameVersion } from "@/src/entities/builds/model/gameVersion";
 import {
 	Avatar,
 	AvatarImage,
 	Button,
+	getDiscordNickname,
 	Row,
 	Separator,
 	Typography,
@@ -54,7 +56,7 @@ export const Header = () => {
 							className="cursor-pointer max-w-24 sm:max-w-[120px]"
 						/>
 						<Typography className="text-gray-600/80" variant="caption">
-							v{process.env.NEXT_PUBLIC_GAME_VERSION}
+							v{getCurrentGameVersion()}
 						</Typography>
 					</Row>
 				</Box>
@@ -105,8 +107,7 @@ export const Header = () => {
 							{data ? (
 								<Row className="gap-2 items-center cursor-pointer">
 									<Typography variant="body2" className="hidden sm:flex">
-										{data.user.user_metadata.custom_claims.global_name ||
-											data.user.user_metadata.full_name}
+										{getDiscordNickname(data.user.user_metadata)}
 									</Typography>
 									<Avatar>
 										<AvatarImage src={data.user?.user_metadata.avatar_url} />

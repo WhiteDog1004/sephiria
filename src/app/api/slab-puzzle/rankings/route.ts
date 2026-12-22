@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getDiscordNickname } from "@/src/shared/model/getDiscordNickname";
 
 export const dynamic = "force-dynamic";
 
@@ -25,22 +26,6 @@ const getNumber = (value: unknown) =>
 	typeof value === "number" && Number.isFinite(value)
 		? Math.floor(value)
 		: null;
-
-const getDiscordNickname = (metadata: Record<string, unknown>) => {
-	const customClaims = metadata.custom_claims as
-		| Record<string, unknown>
-		| undefined;
-
-	return (
-		(typeof customClaims?.global_name === "string" &&
-			customClaims.global_name) ||
-		(typeof metadata.full_name === "string" && metadata.full_name) ||
-		(typeof metadata.name === "string" && metadata.name) ||
-		(typeof metadata.preferred_username === "string" &&
-			metadata.preferred_username) ||
-		"Discord User"
-	);
-};
 
 const getDiscordProfileImage = (metadata: Record<string, unknown>) =>
 	(typeof metadata.avatar_url === "string" && metadata.avatar_url) ||
@@ -159,7 +144,7 @@ export const POST = async (request: Request) => {
 		const metadata = user.user_metadata as Record<string, unknown>;
 		const ranking = {
 			user_id: user.id,
-			nickname: getDiscordNickname(metadata),
+			nickname: getDiscordNickname(metadata, "Discord User"),
 			profile_image: getDiscordProfileImage(metadata),
 			score,
 			cleared_stages: clearedStages,

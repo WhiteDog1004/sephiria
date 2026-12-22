@@ -6,7 +6,3 @@ import {
 export const getWeaponLists = async (options: WeaponListOptions = {}) => {
 	return getWeaponRows(options);
 };
-
-export const getClientWeaponLists = async (options: WeaponListOptions = {}) => {
-	return getWeaponLists(options);
-};

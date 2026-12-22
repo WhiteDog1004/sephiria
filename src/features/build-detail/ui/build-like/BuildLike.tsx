@@ -1,14 +1,8 @@
 import { ThumbsUp } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
-import {
-	buildLikeQueryKey,
-	useBuildLikeStatus,
-	useCreateBuildLike,
-	useDeleteBuildLike,
-} from "@/src/entities/build-detail";
+import { useBuildLike } from "@/src/entities/build-detail";
 import type { BuildRow } from "@/src/entities/builds/model/builds.types";
 import { Button, RequireLoginDialog, Row, Typography } from "@/src/shared";
 
@@ -23,21 +17,13 @@ type BuildLikeProps = {
 
 export const BuildLike = (req: BuildLikeProps) => {
 	const { userId, postUuid, initialLike, initialLiked, setInitialLike } = req;
-	const queryClient = useQueryClient();
-	const likeReq = { postUuid, userId: userId ?? "" };
-	const { data: likeStatus, isLoading: isLikeStatusLoading } =
-		useBuildLikeStatus(likeReq, Boolean(userId), initialLiked);
-	const { mutate: createLike, isPending: isCreatePending } =
-		useCreateBuildLike();
-	const { mutate: deleteLike, isPending: isDeletePending } =
-		useDeleteBuildLike();
+	const { isLiked, isPending, toggleLike } = useBuildLike({
+		postUuid,
+		userId,
+		initialLiked,
+		onLikeCountChange: setInitialLike,
+	});
 	const [openDialog, setOpenDialog] = useState(false);
-	const isLiked = Boolean(likeStatus?.liked);
-	const isPending = isLikeStatusLoading || isCreatePending || isDeletePending;
-
-	const updateLikeStatus = (liked: boolean) => {
-		queryClient.setQueryData(buildLikeQueryKey(likeReq), { liked });
-	};
 
 	return (
 		<Row>
@@ -54,22 +40,7 @@ export const BuildLike = (req: BuildLikeProps) => {
 						return;
 					}
 
-					if (isLiked) {
-						deleteLike(likeReq, {
-							onSuccess: (response) => {
-								updateLikeStatus(false);
-								setInitialLike(response.postLike);
-							},
-						});
-						return;
-					}
-
-					createLike(likeReq, {
-						onSuccess: (response) => {
-							updateLikeStatus(true);
-							setInitialLike(response.postLike);
-						},
-					});
+					toggleLike();
 				}}
 			>
 				<Row className="items-center gap-1">

@@ -10,7 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 	Column,
-	getComboBuildSearchHref,
+	getBuildSearchHref,
 	Row,
 	Typography,
 } from "@/src/shared";
@@ -39,7 +39,7 @@ export const ComboCard = ({ combo }: { combo: ComboItem }) => {
 						</Column>
 					</Row>
 
-					<Link href={getComboBuildSearchHref(combo.key)}>
+					<Link href={getBuildSearchHref("combo", combo.key)}>
 						<Button
 							size="sm"
 							variant="outline"

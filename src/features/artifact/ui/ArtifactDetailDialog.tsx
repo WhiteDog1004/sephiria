@@ -4,7 +4,10 @@ import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
 import type { ArtifactInstance } from "@/src/entities/simulator/types";
 import { SETS_EFFECT_COUNT_LABEL } from "@/src/features/add-build/config/getSetsEffect";
-import { EFFECT_LABELS } from "@/src/features/simulator/config/constants";
+import {
+	EFFECT_LABELS,
+	getTierLabel,
+} from "@/src/features/simulator/config/constants";
 import FormattedEffectContent from "@/src/features/simulator/lib/formattedEffectContent";
 import { getItemsTierColor } from "@/src/features/simulator/lib/getItemsTierColor";
 import { renderStar } from "@/src/features/simulator/lib/renderStar";
@@ -20,14 +23,6 @@ import {
 } from "@/src/shared";
 import { getCloudflareUrl } from "@/src/shared/utils/image";
 import { GrantedSkillPreview } from "./GrantedSkillPreview";
-
-const TIER_LABEL_MAP: Record<string, string> = {
-	common: "일반",
-	advanced: "고급",
-	rare: "희귀",
-	legend: "전설",
-	solid: "결속",
-};
 
 const TIER_BADGE_STYLE_MAP: Record<string, string> = {
 	common: "bg-slate-500 text-slate-100",
@@ -142,7 +137,7 @@ export const ArtifactDetailDialog = ({
 												"bg-slate-500 text-slate-100",
 										)}
 									>
-										{TIER_LABEL_MAP[item.tier] ?? item.tier}
+										{getTierLabel(item.tier)}
 									</Typography>
 								</Row>
 								<Typography
