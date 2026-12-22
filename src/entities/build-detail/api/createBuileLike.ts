@@ -1,34 +1,23 @@
 import { toast } from "sonner";
 import type {
 	BuildLikeResponse,
-	CreateBuildLikeTypes,
+	BuildLikeStatus,
 } from "../model/createBuildLike.types";
 
-export const getBuildLikeStatus = async ({
-	postUuid,
-	userId,
-}: CreateBuildLikeTypes) => {
-	const params = new URLSearchParams({ userId });
-	const response = await fetch(`/api/builds/${postUuid}/like?${params}`);
+export const getBuildLikeStatus = async (postUuid: string) => {
+	const response = await fetch(`/api/builds/${postUuid}/like`);
 	const json = await response.json();
 
 	if (!response.ok) {
 		throw new Error(json?.message ?? "Failed to get like");
 	}
 
-	return json as { liked: boolean };
+	return json as BuildLikeStatus;
 };
 
-export const createBuildLike = async ({
-	postUuid,
-	userId,
-}: CreateBuildLikeTypes) => {
+export const createBuildLike = async (postUuid: string) => {
 	const response = await fetch(`/api/builds/${postUuid}/like`, {
 		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({ userId }),
 	});
 	const json = await response.json();
 
@@ -58,16 +47,9 @@ export const createBuildLike = async ({
 	return json as BuildLikeResponse;
 };
 
-export const deleteBuildLike = async ({
-	postUuid,
-	userId,
-}: CreateBuildLikeTypes) => {
+export const deleteBuildLike = async (postUuid: string) => {
 	const response = await fetch(`/api/builds/${postUuid}/like`, {
 		method: "DELETE",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({ userId }),
 	});
 	const json = await response.json();
 

@@ -1,16 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import { ThumbsUp } from "lucide-react";
 import Image from "next/image";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
-import {
-	buildLikeQueryKey,
-	useBuildLikeStatus,
-	useCreateBuildLike,
-	useDeleteBuildLike,
-} from "@/src/entities/build-detail";
+import { useBuildLike } from "@/src/entities/build-detail";
 import { AvatarBox } from "@/src/entities/builds";
 import type { BuildWithLikeStatus } from "@/src/entities/builds/model/builds.types";
 import { EFFECT_LABELS } from "@/src/features/simulator/config/constants";
@@ -47,26 +41,18 @@ export const TitleDetail = ({
 		combo,
 		isLiked: initialLiked,
 	} = data;
-	const queryClient = useQueryClient();
-	const likeReq = { postUuid, userId: userId ?? "" };
-	const { data: likeStatus, isLoading: isLikeStatusLoading } =
-		useBuildLikeStatus(likeReq, Boolean(userId), initialLiked);
-	const { mutate: createLike, isPending: isCreatePending } =
-		useCreateBuildLike();
-	const { mutate: deleteLike, isPending: isDeletePending } =
-		useDeleteBuildLike();
+	const { isLiked, isPending, toggleLike } = useBuildLike({
+		postUuid,
+		userId,
+		initialLiked,
+		onLikeCountChange: setInitialLike,
+	});
 	const [openDialog, setOpenDialog] = useState(false);
-	const isLiked = Boolean(likeStatus?.liked);
-	const isPending = isLikeStatusLoading || isCreatePending || isDeletePending;
 	const createdDate = dayjs(created_at).format("YY.MM.DD");
 	const createdTooltipDate = dayjs(created_at).format("YY.MM.DD HH:mm");
 	const updatedTooltipDate = updated_at
 		? dayjs(updated_at).format("YY.MM.DD HH:mm")
 		: "-";
-
-	const updateLikeStatus = (liked: boolean) => {
-		queryClient.setQueryData(buildLikeQueryKey(likeReq), { liked });
-	};
 
 	return (
 		<Column className="w-full gap-2">
@@ -110,22 +96,7 @@ export const TitleDetail = ({
 								return;
 							}
 
-							if (isLiked) {
-								deleteLike(likeReq, {
-									onSuccess: (response) => {
-										updateLikeStatus(false);
-										setInitialLike(response.postLike);
-									},
-								});
-								return;
-							}
-
-							createLike(likeReq, {
-								onSuccess: (response) => {
-									updateLikeStatus(true);
-									setInitialLike(response.postLike);
-								},
-							});
+							toggleLike();
 						}}
 					>
 						<Row className="items-center gap-1">
