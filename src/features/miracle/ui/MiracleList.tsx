@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { MiracleOptions } from "@/src/entities/miracle/model/types";
-import { SITEMAP } from "@/src/shared/config/sitemap";
+import { getBuildSearchHref } from "@/src/shared/model/getBuildSearchHref";
 import { Button } from "@/src/shared/ui/button";
 import {
 	Dialog,
@@ -55,13 +55,6 @@ const MiracleEffects = ({
 );
 
 const MiracleDetail = ({ miracle }: { miracle: Miracle }) => {
-	const params = new URLSearchParams({
-		page: "1",
-		like: "desc",
-		latest: "false",
-		miracle: miracle.value,
-	});
-
 	return (
 		<>
 			<div className="relative flex h-40 items-center justify-center overflow-hidden border-b border-white/10 bg-[#090a0d]">
@@ -99,7 +92,7 @@ const MiracleDetail = ({ miracle }: { miracle: Miracle }) => {
 					asChild
 					className="h-12 w-full border-0 bg-amber-400 font-bold text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.18)] hover:bg-amber-300 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
 				>
-					<Link href={`${SITEMAP.BUILDS}?${params.toString()}`}>
+					<Link href={getBuildSearchHref("miracle", miracle.value)}>
 						{miracle.value_kor} 빌드 보러가기
 						<ArrowRight className="size-4" />
 					</Link>

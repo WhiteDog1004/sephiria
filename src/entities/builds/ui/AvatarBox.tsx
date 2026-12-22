@@ -9,7 +9,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-	getWriterBuildSearchHref,
+	getBuildSearchHref,
 	Row,
 	Tooltip,
 	TooltipContent,
@@ -97,7 +97,7 @@ export const AvatarBox = ({
 						</DropdownMenuItem>
 					) : (
 						<DropdownMenuItem asChild>
-							<Link href={getWriterBuildSearchHref(uuid)}>작성글 보기</Link>
+							<Link href={getBuildSearchHref("writerUuid", uuid)}>작성글 보기</Link>
 						</DropdownMenuItem>
 					)}
 				</DropdownMenuContent>

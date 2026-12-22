@@ -14,23 +14,12 @@ import {
 	Column,
 	Row,
 	Separator,
-	SITEMAP,
+	getBuildSearchHref,
 	Typography,
 } from "@/src/shared";
 import { SectionHeader } from "@/src/shared/components/section-header";
 import { getCloudflareUrl } from "@/src/shared/utils/image";
 import { WeaponEffectText } from "@/src/entities/weapon/ui/WeaponEffectText";
-
-const getWeaponBuildSearchHref = (weapon: string) => {
-	const params = new URLSearchParams({
-		page: "1",
-		like: "desc",
-		latest: "false",
-		weapon,
-	});
-
-	return `${SITEMAP.BUILDS}?${params.toString()}`;
-};
 
 export const WeaponList = ({ data }: { data: WeaponOptions[] }) => {
 	const { theme } = useTheme();
@@ -217,7 +206,7 @@ export const WeaponList = ({ data }: { data: WeaponOptions[] }) => {
 							</ul>
 							{[1, 3].includes(selectData.tier) && (
 								<Button asChild className="self-center">
-									<Link href={getWeaponBuildSearchHref(selectData.value)}>
+									<Link href={getBuildSearchHref("weapon", selectData.value)}>
 										<Search />
 										<Typography variant="caption">
 											{selectData.value_kor} 빌드 보러가기

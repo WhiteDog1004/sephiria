@@ -14,24 +14,13 @@ import {
 	type CostumeDataType,
 	type CostumeType,
 } from "@/src/shared/config/costumes";
-import { SITEMAP } from "@/src/shared/config/sitemap";
 import { containsRedKeyword } from "@/src/shared/model/containsWords";
+import { getBuildSearchHref } from "@/src/shared/model/getBuildSearchHref";
 import { getStartingArtifactName } from "@/src/shared/model/getStartingArtifactName";
 import { Box } from "@/src/shared/ui/box";
 import { Button } from "@/src/shared/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/src/shared/ui/dialog";
 import { getCloudflareUrl } from "@/src/shared/utils/image";
-
-const getCostumeBuildSearchHref = (costume: string) => {
-	const params = new URLSearchParams({
-		page: "1",
-		like: "desc",
-		latest: "false",
-		costume,
-	});
-
-	return `${SITEMAP.BUILDS}?${params.toString()}`;
-};
 
 const CostumeDetail = ({
 	costume,
@@ -139,7 +128,7 @@ const CostumeDetail = ({
 				variant="default"
 				className="h-12 w-full border-0 bg-amber-400 font-bold text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.18)] hover:bg-amber-300 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
 			>
-				<Link href={getCostumeBuildSearchHref(costume.value)}>
+				<Link href={getBuildSearchHref("costume", costume.value)}>
 					{detail.name} 빌드 보러가기
 					<ArrowRight className="size-4" />
 				</Link>

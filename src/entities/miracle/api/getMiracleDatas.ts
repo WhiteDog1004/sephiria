@@ -18,7 +18,3 @@ export const getMiracle = async ({ miracle }: MiracleReq): Promise<MiracleRow> =
 export const getMiracleDatas = async () => {
 	return getMiracleRows().sort((a, b) => a.id - b.id);
 };
-
-export const getClientMiracleDatas = async () => {
-	return getMiracleDatas();
-};

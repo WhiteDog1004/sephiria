@@ -20,9 +20,3 @@ export const getArtifactLists = async (
 		.filter((artifact) => includeDisabled || artifact.disabled !== true)
 		.sort((a, b) => a.id - b.id);
 };
-
-export const getClientArtifactLists = async (
-	options: { includeDisabled?: boolean } = {},
-) => {
-	return getArtifactLists(options);
-};
