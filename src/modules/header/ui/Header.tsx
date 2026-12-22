@@ -10,6 +10,7 @@ import {
 	Avatar,
 	AvatarImage,
 	Button,
+	getDiscordNickname,
 	Row,
 	Separator,
 	Typography,
@@ -105,8 +106,7 @@ export const Header = () => {
 							{data ? (
 								<Row className="gap-2 items-center cursor-pointer">
 									<Typography variant="body2" className="hidden sm:flex">
-										{data.user.user_metadata.custom_claims.global_name ||
-											data.user.user_metadata.full_name}
+										{getDiscordNickname(data.user.user_metadata)}
 									</Typography>
 									<Avatar>
 										<AvatarImage src={data.user?.user_metadata.avatar_url} />

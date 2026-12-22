@@ -30,6 +30,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 	Form,
+	getDiscordNickname,
 	Row,
 	SITEMAP,
 	Typography,
@@ -111,9 +112,7 @@ export const AddBuildClientPage = ({ modify }: { modify?: BuildRow }) => {
 					youtube_link: value.youtube_link,
 					writer: {
 						uuid: info?.user.id || "",
-						nickname:
-							info?.user.user_metadata.custom_claims.global_name ||
-							info?.user.user_metadata.full_name,
+						nickname: getDiscordNickname(info?.user.user_metadata),
 						profileImage: info?.user.user_metadata.avatar_url,
 					},
 					ability: value.talent,
@@ -143,9 +142,7 @@ export const AddBuildClientPage = ({ modify }: { modify?: BuildRow }) => {
 					youtube_link: value.youtube_link,
 					writer: {
 						uuid: info?.user.id || "",
-						nickname:
-							info?.user.user_metadata.custom_claims.global_name ||
-							info?.user.user_metadata.full_name,
+						nickname: getDiscordNickname(info?.user.user_metadata),
 						profileImage: info?.user.user_metadata.avatar_url,
 					},
 					ability: value.talent,

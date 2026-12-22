@@ -9,6 +9,7 @@ export * from "./config/sitemap";
 export * from "./config/talentTextOptions";
 export * from "./model/clipboardHandler";
 export * from "./model/getComboBuildSearchHref";
+export * from "./model/getDiscordNickname";
 export * from "./model/getWriterBuildSearchHref";
 export * from "./model/presetCode";
 export * from "./ui/accordion";
